@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FF6B3D">
+<title>MasakJe - Hands-Free Budget Cooking</title>
+<style>
+:root{--bg:#FFF4DD;--card:#fff;--ink:#2A1B14;--mut:#6B4F43;--pri:#D42F12;--onp:#fff;--sec:#008C7A;--acc:#FFC933;--bd:#FFCF8A;--hd:linear-gradient(120deg,#FF6B3D,#FFB400 60%,#FFE14D);--hdt:#2A1B14;--sh:0 6px 18px rgba(212,47,18,.18);--bw:2px;--fs:34px}
+[data-theme=dark]{--bg:#14101F;--card:#211B33;--ink:#F4EEFF;--mut:#C2B8DE;--pri:#FFB347;--onp:#1A1100;--sec:#4FE3D0;--acc:#C77DFF;--bd:#3F3560;--hd:linear-gradient(120deg,#3B1F6E,#6A2C91 60%,#B5367A);--hdt:#fff;--sh:0 6px 18px rgba(0,0,0,.5)}
+[data-theme=hc]{--bg:#000;--card:#000;--ink:#fff;--mut:#fff;--pri:#FFE600;--onp:#000;--sec:#00FFFF;--acc:#FFE600;--bd:#fff;--hd:#000;--hdt:#fff;--sh:none;--bw:4px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 system-ui,"Segoe UI",Roboto,sans-serif}
+[hidden]{display:none!important}
+.sc{max-width:760px;margin:auto;padding:12px 14px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;min-height:100vh}
+button,input,select,summary{font:inherit;color:var(--ink)}
+button{min-height:52px;padding:8px 14px;border-radius:16px;border:var(--bw) solid var(--bd);background:var(--card);font-weight:700;cursor:pointer}
+:focus-visible{outline:4px solid var(--sec);outline-offset:2px}
+.big,[aria-pressed=true],[aria-selected=true]{background:var(--pri);color:var(--onp);border-color:var(--pri)}
+input,select{width:100%;min-height:52px;padding:8px 14px;border-radius:16px;border:var(--bw) solid var(--bd);background:var(--card)}
+h2,h3{margin:6px 0}
+.hd1{display:flex;gap:10px;justify-content:space-between;align-items:center;background:var(--hd);color:var(--hdt);padding:16px;border-radius:22px;box-shadow:var(--sh);border:var(--bw) solid transparent}
+[data-theme=hc] .hd1{border-color:#fff}
+.hd1 h1{margin:0;font-size:1.3rem;line-height:1.2}
+.hb{display:flex;gap:6px}.hb button{min-height:44px;min-width:44px;padding:4px 8px;border-radius:50%}
+#tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}#tabs button{border-radius:999px;white-space:nowrap}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}
+details{border:var(--bw) solid var(--bd);border-radius:16px;background:var(--card);padding:0 14px}
+summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+#eqlist label{display:flex;gap:10px;align-items:center;min-height:44px}#eqlist input{width:24px;min-height:24px;accent-color:var(--pri)}
+#tags{display:flex;flex-wrap:wrap;gap:8px}#tags button{min-height:40px;border-radius:999px;background:var(--acc);color:#1b1208;border-color:transparent}
+.none{font-weight:800;font-size:1.2rem;margin:8px 0}
+.rc{display:grid;grid-template-columns:112px 1fr;gap:12px;width:100%;padding:0;text-align:left;overflow:hidden;margin:0 0 10px;box-shadow:var(--sh)}
+.rb{display:flex;flex-direction:column;gap:2px;padding:10px 12px 10px 0;justify-content:center}.rb span{font-weight:500;font-size:.92rem;color:var(--mut)}.rb .pr{font-weight:800;color:var(--pri)}
+.ph{position:relative;display:block;overflow:hidden;min-height:112px;background:#8a5a2e}
+.ph svg,.ph img{position:absolute;inset:0;width:100%;height:100%}.ph img{object-fit:cover}
+.ph.big{aspect-ratio:1;max-height:320px;width:min(100%,320px);margin:0 auto;border-radius:22px;min-height:0}
+[data-theme=hc] .ph{border:var(--bw) solid #fff}
+table{width:100%;border-collapse:collapse}td{padding:8px 4px;border-bottom:var(--bw) solid var(--bd)}td:last-child{text-align:right;font-weight:700}
+.mut{color:var(--mut);font-size:.9rem}
+.tb{display:flex;gap:8px}.tb button{flex:1}.tb .mc{flex:1.5}
+#go{position:sticky;bottom:8px;min-height:64px;font-size:1.2rem}
+#sn{margin:0;font-weight:800;color:var(--pri);font-size:1.15rem}
+#pg{height:12px;border-radius:6px;background:var(--bd);overflow:hidden}#pg i{display:block;height:100%;background:linear-gradient(90deg,var(--sec),var(--pri));transition:width .25s}
+#card{flex:1;display:flex;align-items:center;padding:20px;border-radius:24px;background:var(--card);border:var(--bw) solid var(--bd);box-shadow:var(--sh)}
+#stp{margin:0;font-size:var(--fs);line-height:1.25;font-weight:800}
+#tm{min-height:1.5em;font-weight:800;font-size:1.3rem;color:var(--sec)}
+.hd{min-height:2.7em;margin:0;padding:8px 12px;border-radius:12px;background:var(--card);border:var(--bw) dashed var(--bd);font-size:.95rem}
+.ctl{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:8px}.ctl button{min-height:80px;font-size:1.2rem}
+.sub2,.seg{display:flex;gap:8px}.sub2 button,.seg button{flex:1}
+#sc-done{text-align:center;justify-content:center}
+dialog{max-width:620px;width:92%;max-height:85vh;overflow:auto;border:var(--bw) solid var(--pri);border-radius:18px;background:var(--bg);color:var(--ink)}
+dialog h3{margin:12px 0 2px}dialog ul{margin:0;padding-left:20px}
+
+#sc-login{justify-content:center;max-width:460px}
+.login-card{background:var(--card);border:var(--bw) solid var(--bd);border-radius:22px;padding:24px;box-shadow:var(--sh)}
+.login-card h1{margin-top:0}.login-card label{display:block;font-weight:700;margin:16px 0 8px}
+#login-error{color:var(--pri);font-weight:700;min-height:1.4em}
+</style>
+</head>
+<body>
+
+<section id="sc-login" class="sc">
+  <div class="login-card">
+    <h1>🍳 MasakJe</h1>
+    <h2>Welcome</h2>
+    <p>Enter your username to continue.</p>
+    <form id="login-form">
+      <label for="login-username">Username</label>
+      <input id="login-username" name="username" autocomplete="username" maxlength="30" required placeholder="Enter your username">
+      <p id="login-error" aria-live="polite"></p>
+      <button class="big" type="submit" style="width:100%">Log in</button>
+    </form>
+  </div>
+</section>
+
+<section id="sc-home" class="sc" hidden>
+  <header class="hd1"><h1 id="hi"></h1>
+    <div class="hb">
+      <button class="th" data-th="light" aria-label="Light mode" title="Light mode">☀</button>
+      <button class="th" data-th="dark" aria-label="Dark mode" title="Dark mode">☾</button>
+      <button class="th" data-th="hc" aria-label="High contrast mode" title="High contrast mode">◐</button>
+      <button id="gset" aria-label="Settings" title="Settings">⚙</button>
+    </div>
+  </header>
+  <input id="q" type="search" data-p="search">
+  <div id="tabs" role="tablist"></div>
+  <div class="fr">
+    <details id="dd"><summary data-i="eq"></summary><div id="eqlist"></div></details>
+    <select id="bud" aria-label="Budget"></select>
+  </div>
+  <div id="tags"></div>
+  <button id="clr" data-i="clr" hidden></button>
+  <div id="list"></div>
+</section>
+
+<section id="sc-detail" class="sc" hidden>
+  <div class="tb"><button class="bk" data-to="home">← <span data-i="back"></span></button><button class="hm">⌂ <span data-i="home"></span></button><button class="mc"></button></div>
+  <div id="dbody"></div>
+  <p class="hd"></p>
+  <button id="go" class="big" data-i="start"></button>
+</section>
+
+<section id="sc-cook" class="sc" hidden>
+  <div class="tb"><button class="bk" data-to="detail">← <span data-i="back"></span></button><button class="hm">⌂ <span data-i="home"></span></button><button class="mc"></button></div>
+  <p id="sn"></p><div id="pg"><i></i></div>
+  <div id="card"><p id="stp" aria-live="polite"></p></div>
+  <div id="tm" aria-live="polite"></div>
+  <p class="hd" aria-live="polite"></p>
+  <nav class="ctl"><button id="bb">← <span data-i="back"></span></button><button id="bp" class="big"></button><button id="bn"><span data-i="next"></span> →</button></nav>
+  <nav class="sub2"><button id="br">↻ <span data-i="rep"></span></button><button id="bh">? <span data-i="help"></span></button></nav>
+</section>
+
+<section id="sc-done" class="sc" hidden>
+  <div class="tb"><button class="hm">⌂ <span data-i="home"></span></button></div>
+  <div id="dnb"></div><h2 data-i="done" style="font-size:2rem"></h2>
+  <button id="ex" class="big" data-i="exp"></button><button id="ag" data-i="again"></button>
+  <p class="hd"></p>
+</section>
+
+<section id="sc-set" class="sc" hidden>
+  <div class="tb"><button class="bk" data-to="prev">← <span data-i="back"></span></button><button class="hm">⌂ <span data-i="home"></span></button></div>
+  <h2 data-i="set"></h2>
+  <label><span data-i="name"></span><input id="nm" autocomplete="off"></label>
+  <h3 data-i="lang"></h3>
+  <div class="seg"><button class="lg" data-l="en">English</button><button class="lg" data-l="ms">Bahasa Melayu</button></div>
+  <h3 data-i="theme"></h3>
+  <div class="seg"><button class="th" data-th="light" data-i="light"></button><button class="th" data-th="dark" data-i="dark"></button><button class="th" data-th="hc" data-i="hc"></button></div>
+  <h3 data-i="size"></h3>
+  <div class="seg"><button id="fm" aria-label="Smaller text">A−</button><button id="fp" aria-label="Larger text">A+</button></div>
+</section>
+
+<dialog id="help"><h2 data-i="help"></h2><div id="hbody"></div><button id="hx" class="big" data-i="close" style="width:100%;margin-top:12px"></button></dialog>
+
+<script>
+/* ---------- Translations (interface only; recipe text stays in English) ---------- */
+const T={en:{hi:"Hi{n}! What would you like to cook today?",search:"Search recipes",all:"All",bf:"Breakfast",lu:"Lunch",di:"Dinner",de:"Dessert",eq:"Equipment",bud:"Budget",any:"Any",clr:"Clear filters",none:"0 recipes match",fb:"Showing recipes for your equipment instead (over budget):",ps:"/ serving",start:"Start cooking",ing:"Ingredients",eqn:"Equipment needed",cost:"Total estimated cost",back:"Back",home:"Home",mic:"Mic",on:"ON",off:"OFF",step:"Step",of:"of",next:"Next",pause:"Pause",play:"Play",rep:"Repeat",done:"Cooking complete!",exp:"Explore recipes",again:"Cook again",set:"Settings",lang:"Language",name:"Your name (optional)",theme:"Display mode",light:"Light",dark:"Dark",hc:"High contrast",size:"Text size",heard:"Heard",err:"Didn't catch that. Please try again or tap a button below.",help:"Help",close:"Close",note:"Cooking times are approximate and may vary with the equipment used. All prices are unverified estimates for ingredient portions, not the price of full packages."},
+ms:{hi:"Hai{n}! Apa awak nak masak hari ini?",search:"Cari resipi",all:"Semua",bf:"Sarapan",lu:"Makan tengah hari",di:"Makan malam",de:"Pencuci mulut",eq:"Peralatan",bud:"Bajet",any:"Semua",clr:"Kosongkan penapis",none:"0 resipi sepadan",fb:"Menunjukkan resipi ikut peralatan anda (melebihi bajet):",ps:"/ hidangan",start:"Mula memasak",ing:"Bahan-bahan",eqn:"Peralatan diperlukan",cost:"Jumlah anggaran kos",back:"Kembali",home:"Utama",mic:"Mik",on:"HIDUP",off:"MATI",step:"Langkah",of:"daripada",next:"Seterusnya",pause:"Jeda",play:"Main",rep:"Ulang",done:"Memasak selesai!",exp:"Terokai resipi",again:"Masak semula",set:"Tetapan",lang:"Bahasa",name:"Nama anda (pilihan)",theme:"Mod paparan",light:"Cerah",dark:"Gelap",hc:"Kontras tinggi",size:"Saiz teks",heard:"Didengar",err:"Tidak dapat dengar. Cuba lagi atau tekan butang di bawah.",help:"Bantuan",close:"Tutup",note:"Masa memasak adalah anggaran dan berbeza ikut peralatan. Semua harga ialah anggaran belum disahkan untuk kadar bahan, bukan harga pek penuh."}};
+
+/* ---------- Recipes: id, name, category, equipment tags, equipment text, cost RM, emoji, hue, ingredients "name|qty;..." , steps "a|b|c" ---------- */
+const RC=(id,n,c,eq,et,cost,e,h,ing,st)=>({id,n,c,eq,et,cost,e,h,I:ing.split(";").map(s=>s.split("|")),st:st.split("|")});
+const R=[
+RC("scrambled-egg-sandwich","Scrambled Egg Sandwich","bf",["Gas stove"],"Gas stove",2.5,"🥪",40,"Wheat bread|2 slices;Egg|1;Margarine|1 tsp;Cooking oil|1 tsp;Salt|1 pinch;Black pepper|1 pinch","Crack the egg into a bowl.|Add salt and black pepper. Beat the egg with a fork.|Heat the cooking oil in a frying pan over medium-low heat for 30 seconds.|Pour the egg mixture into the pan.|Gently stir for 2 to 3 minutes until fully cooked and no liquid egg remains. Turn off the stove.|Spread margarine on both slices of bread.|Place the scrambled egg between the bread slices.|Cut the sandwich in half and serve."),
+RC("banana-oat-milo","Banana Oat Milo","bf",["Electric kettle"],"Electric kettle",4.2,"🍌",50,"Instant oats|½ cup;Hot water|¾ cup;Ripe banana|1 piece;Milo powder|3 tbsp;Milk powder|2 tbsp;Honey or sugar|1 tsp","Boil water in the kettle.|Put the oats, Milo and milk powder in a bowl.|Pour in ¾ cup hot water and stir well.|Cover until the oats soften.|Slice the banana on top and drizzle with honey or sugar."),
+RC("egg-onion-toast","Egg & Onion Toast","bf",["Gas stove"],"Gas stove",4.6,"🍞",35,"Bread|4 slices;Eggs|2;Onion|½ piece;Cheese slice|1 piece;Cooking oil|1 tbsp;Salt|¼ tsp;Black pepper|1 pinch","Heat the oil in a pan.|Fry the chopped onion until soft.|Add the eggs and scramble until cooked.|Season with salt and pepper, then remove from the pan.|Toast the bread in the same pan until crisp.|Fill the bread with the egg and cheese."),
+RC("village-style-fried-rice","Village-Style Fried Rice","bf",["Rice cooker"],"Mini rice cooker",8.5,"🍛",25,"Cooked rice|1 cup;Egg|1 piece;Anchovies|20 g;Water spinach|½ bunch;Chili|3 pieces;Shallot|2 cloves;Garlic|2 cloves;Belacan|½ tsp;Cooking oil|1 tbsp;Salt|½ tsp;Cucumber|¼ piece","Pound the shallots, garlic, chili and belacan until finely crushed.|Heat the cooking oil and fry the anchovies until crispy.|Remove and set aside.|Using the same oil, saute the crushed ingredients until fragrant.|Crack the egg into the cooker and scramble until fully cooked.|Add the cooked rice, water spinach and fried anchovies.|Stir until evenly combined.|Add salt and seasoning to taste. Stir well until everything is heated through.|Serve with fresh cucumber slices."),
+RC("instant-curry-noodles","Instant Curry Noodles with Vegetables","lu",["Electric kettle"],"Electric kettle",3,"🍜",32,"Instant curry noodles|1 packet;Cabbage|30 g;Carrot|20 g;Spring onion|5 g;Hot water|400 ml","Cut the cabbage into thin strips.|Slice the carrot into thin pieces.|Chop the spring onion.|Place the instant curry noodles into a heat-resistant bowl.|Add the seasoning from the noodle packets.|Boil 400 ml of water using the electric kettle.|Pour the boiling water into the bowl until the noodles are covered.|Add the cabbage and carrot.|Cover the bowl and wait 3 to 5 minutes, following the noodle packet instructions.|Stir well and garnish with the spring onion."),
+RC("egg-vegetable-fried-noodles","Egg and Vegetable Fried Noodles","lu",["Rice cooker"],"Mini rice cooker",4.5,"🍝",18,"Yellow noodles|150 g;Egg|1 piece;Cabbage|40 g;Shallot|2 cloves;Garlic|2 cloves;Sweet soy sauce|1 tbsp;Chili sauce|1 tbsp;Cooking oil|1 tbsp;Fish cake|30 g","Slice the cabbage and fish cake.|Heat cooking oil in a frying pan.|Fry chopped shallot and garlic until fragrant.|Add the egg and scramble until cooked.|Add the fish cake and cabbage.|Add yellow noodles, sweet soy sauce and chili sauce.|Stir-fry until everything is evenly mixed.|Serve while warm."),
+RC("soy-ginger-chicken-rice","Soy Ginger Chicken Rice","lu",["Rice cooker"],"Rice cooker",7.5,"🍗",14,"Rice|1 cup;Water|1 cup;Chicken thigh|1 small piece;Ginger|4 slices;Garlic|3 cloves;Sweet soy sauce|2 tbsp;Sesame oil|1 tsp;Cucumber|½ piece","Marinate the chicken with soy sauce, ginger and garlic.|Wash the rice and put it in the rice cooker with the water.|Place the chicken on top of the rice.|Press Cook until done.|Slice the chicken and drizzle with sesame oil.|Serve with sliced cucumber."),
+RC("teriyaki-chicken-rice","Teriyaki Chicken Rice","lu",["Gas stove","Rice cooker"],"Gas stove and rice cooker",7.8,"🍱",8,"Chicken breast|150 g;Uncooked rice|½ cup;Soy sauce|2 tbsp;Sugar|1 tsp;Garlic|2 cloves;Cucumber|¼ piece;Cooking oil|1 tbsp;Water|2 tbsp for sauce + water for rice","Wash the rice and place it into the rice cooker.|Add water according to the rice cooker instructions and start cooking (about 20 to 30 minutes).|Cut the chicken breast into bite-sized pieces. Chop the garlic and slice the cucumber, using clean utensils and a separate board for raw chicken.|Mix soy sauce, sugar, chopped garlic and two tablespoons of water in a bowl.|Heat cooking oil in a frying pan over medium heat for 30 seconds.|Add the chicken and stir-fry for 6 to 8 minutes, or until fully cooked (74°C inside).|Pour the prepared teriyaki sauce into the pan.|Stir and cook for another 2 to 3 minutes until the sauce thickens slightly and coats the chicken. Turn off the stove.|Place the cooked rice onto a plate.|Add the teriyaki chicken and sliced cucumber. Serve warm."),
+RC("buttermilk-chicken-rice","Buttermilk Chicken Rice","lu",["Rice cooker"],"Mini rice cooker",10,"🥘",45,"Rice|1 cup;Chicken breast|120 g;Full cream milk|100 ml;Butter|1 tbsp;Garlic|3 cloves;Chili|3 pieces;Curry leaves|5 leaves;Corn flour|1 tbsp;Evaporated milk|50 ml;Cooking oil|1 tbsp;Salt|½ tsp;Black pepper|½ tsp","Cut the chicken breast into bite-sized pieces.|Season the chicken with salt and black pepper.|Heat the cooking oil in a pan.|Cook the chicken until fully cooked and lightly golden.|Remove the chicken and set aside.|Melt the butter in the same pan.|Add chopped garlic, chili and curry leaves.|Pour in the full cream milk and evaporated milk.|Add corn flour mixed with 2 tablespoons of water.|Stir until the sauce thickens.|Return the chicken to the pan and mix well.|Serve with rice."),
+RC("instant-tom-yum-noodles","Instant Tom Yum Noodles with Vegetable","di",["Electric kettle"],"Electric kettle",2.8,"🍲",5,"Instant tom yum noodles|1 packet;Cabbage|20 g;Enoki mushroom|30 g;Hot water|400 ml","Trim the root end of the enoki mushroom and separate the strands.|Wash the enoki mushroom and cabbage thoroughly.|Cut the cabbage into thin strips.|Place the instant noodles in a heat-resistant bowl.|Add the Tom Yum seasoning.|Boil 400 ml of water using the electric kettle.|Pour the boiling water into the bowl.|Add the enoki mushroom and cabbage.|Cover the bowl and wait according to the noodle packet instructions.|Make sure the cabbage and enoki mushrooms are adequately cooked before eating."),
+RC("spicy-water-spinach","Spicy Water Spinach Stir-Fry","di",["Gas stove"],"Gas stove",4,"🥬",120,"Water spinach|1 small bunch;Shrimp paste|1 tsp;Bird's eye chillies|2 pieces;Garlic|2 cloves;Salt|¼ tsp;Cooking oil|2 tbsp","Pound the shrimp paste, garlic and chillies.|Heat the oil in a pan.|Stir-fry the paste in the oil until fragrant.|Add the water spinach and salt, then stir on high heat until wilted.|Serve hot."),
+RC("sardine-rice","Sardine Rice","di",["Gas stove","Rice cooker"],"Gas stove and rice cooker",6.5,"🐟",200,"Canned sardines in tomato sauce|150 g;Uncooked rice|½ cup;Onion|½ piece;Garlic|2 cloves;Chilli|1 small (optional);Cooking oil|1 tbsp;Water|3 tbsp for sauce + water for rice","Wash the rice and place it into the rice cooker.|Add water according to the rice cooker instructions and start cooking (about 20 to 30 minutes).|Slice the onion and chilli. Chop the garlic.|Heat cooking oil in a frying pan over medium heat for 30 seconds.|Add the onion, garlic and chilli. Stir-fry for 1 to 2 minutes until fragrant.|Add the canned sardines together with their tomato sauce.|Add three tablespoons of water and stir gently to avoid breaking the sardines.|Simmer for 4 to 5 minutes until thoroughly heated.|Turn off the stove and serve the sardines with cooked rice."),
+RC("spicy-tomato-chicken","Spicy Tomato Chicken","di",["Gas stove"],"Gas stove",11,"🍅",355,"Chicken thigh|2 pieces;Chilli paste|2 tbsp;Tomato sauce|3 tbsp;Onion|1 piece;Garlic|3 cloves;Ginger|3 slices;Salt|½ tsp;Sugar|1 tsp;Cooking oil|3 tbsp;Cucumber|½ piece","Fry the chicken until golden, then set aside.|Saute the onion, garlic and ginger until fragrant.|Add the chilli paste and tomato sauce and cook until the oil separates.|Return the chicken and add a little water.|Simmer on low heat until the sauce thickens and the chicken is fully cooked.|Season with salt and sugar, and serve with cucumber."),
+RC("milo-biscuit-dessert-cup","Milo Biscuit Dessert Cup","de",["Electric kettle"],"Electric kettle",2.8,"🍪",28,"Marie biscuits|5 pieces;Milo powder|2 tbsp;Condensed milk|1 tbsp;Hot water|40 ml","Place the Marie biscuits into a bowl.|Crush the biscuits into small pieces using a spoon.|Boil water using the electric kettle.|Add Milo powder and condensed milk into a separate heatproof bowl.|Carefully add 40 ml of hot water and stir until a smooth chocolate mixture forms.|Place half of the crushed biscuits into a heatproof serving cup.|Pour some of the chocolate mixture over the biscuits.|Repeat the layers using the remaining biscuits and chocolate mixture.|Leave the dessert for 5 minutes to soften the biscuits and cool slightly.|Serve and enjoy."),
+RC("chocolate-pancakes","Chocolate Pancakes","de",["Gas stove"],"Gas stove",4.2,"🥞",30,"Wheat flour|½ cup;Egg|1;Fresh milk|100 ml;Sugar|1 tbsp;Baking powder|½ tsp;Milo or cocoa powder|2 tbsp;Margarine|1 tsp;Chocolate sauce|1 tbsp","Place flour, sugar, baking powder and Milo powder into a bowl.|Mix the dry ingredients thoroughly.|Crack the egg into the bowl and pour in the milk.|Stir until a smooth batter forms without large lumps.|Heat a frying pan over medium-low heat for 30 seconds and lightly grease it with margarine.|Pour a small amount of pancake batter into the pan.|Cook for about 2 minutes until bubbles appear and the edges become firm.|Flip the pancake carefully and cook for another 1 to 2 minutes until fully cooked with no wet batter in the centre.|Repeat until all the batter has been used, greasing the pan lightly as needed. Turn off the stove.|Stack the pancakes onto a plate.|Drizzle chocolate sauce over the pancakes and serve."),
+RC("banana-cake","Banana Cake","de",["Rice cooker","Multicooker"],"Rice cooker and multicooker",5,"🍰",48,"Ripe bananas|3 pieces;Plain flour|1 cup;Eggs|2 pieces;Sugar|⅓ cup;Cooking oil|¼ cup;Baking powder|1 tsp;Oil for greasing|1 tsp","Mash the bananas in a bowl.|Add the eggs, sugar and oil and mix well.|Fold in the flour and baking powder gently.|Grease the rice cooker pot and pour in the batter.|Press Cook. If it switches to Warm, press Cook again.|Test with a skewer. If it comes out clean, the cake is done.|Let it cool before taking it out."),
+RC("bread-pudding","Bread Pudding","de",["Rice cooker"],"Mini rice cooker",9,"🍮",38,"White bread|4 slices;Fresh milk|150 ml;Eggs|2 pieces;Condensed milk|30 ml;Sugar|15 g;Butter|10 g;Raisins|15 g;Vanilla essence|2 ml","Cut the bread into small cubes.|Beat the eggs in a bowl.|Add fresh milk, condensed milk, sugar and vanilla essence.|Mix until well combined.|Add the bread cubes and raisins.|Let the bread soak for 5 minutes.|Grease the rice cooker pot with butter.|Pour the bread mixture into the pot.|Cook until the centre is fully set and the egg mixture is cooked through.|Allow it to cool slightly before serving.")
+];
+const EQS=[["Gas stove","Gas stove"],["Electric kettle","Electric kettle"],["Rice cooker","Rice cooker / mini rice cooker"],["Multicooker","Multicooker"]];
+const CATS=["all","bf","lu","di","de"];
+
+/* ---------- State ---------- */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(_){return null}};
+const S={name:LS("name")||LS("username")||"",lang:LS("lang")||"en",theme:LS("theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"),fs:+LS("fs")||34};
+const t=k=>T[S.lang][k]||T.en[k];
+let cat="all",eqs=new Set(),bud=null,q="",cur=R[0],steps=[],i=0,paused=false,muted=false,rate=1,vol=1,micPref=true,want=false,rec,scr="home",prev="home",tmr=0,tEnd=0,lock;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+
+/* ---------- Dish pictures: realistic top-down food scenes drawn in code (no files needed) ---------- */
+let _u=0;
+function dish(id){
+ const u=++_u;let sd=([...id].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7)%2147483646)+1;
+ const rnd=()=>(sd=sd*16807%2147483647)/2147483647,rr=(a,b)=>a+(b-a)*rnd(),f=n=>n.toFixed(1);
+ const el=(x,y,a,b,fl,o="")=>`<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(a)}" ry="${f(b)}" fill="${fl}" ${o}/>`;
+ const sh=(x,y,a,b)=>el(x+2,y+3,a,b,"rgba(0,0,0,.22)");
+ const rot=(x,y)=>`transform="rotate(${f(rnd()*360)} ${f(x)} ${f(y)})"`;
+ const inC=r=>{const a=rnd()*6.283,d=Math.sqrt(rnd())*r;return[Math.cos(a)*d,Math.sin(a)*d]};
+ const blob=(x,y,a,b,c)=>sh(x,y,a,b)+el(x,y,a,b,c)+el(x-a*.25,y-b*.3,a*.4,b*.2,"rgba(255,255,255,.3)");
+ const rice=(cx,cy,r,n=70,fc="#fffef8",sc="#e4d8bb",base="#fbf7ea")=>{let s=sh(cx,cy,r,r*.92)+el(cx,cy,r,r*.92,base);for(let k=0;k<n;k++){const[x,y]=inC(r*.88);s+=el(cx+x,cy+y,3.4,1.5,fc,`stroke="${sc}" stroke-width=".5" ${rot(cx+x,cy+y)}`)}return s};
+ const egg=(cx,cy,r,n=12)=>{let s="";for(let k=0;k<n;k++){const[x,y]=inC(r),a=rr(7,12),b=rr(5,8),X=cx+x,Y=cy+y;s+=sh(X,Y,a,b)+el(X,Y,a,b,k%3?"#f6d34a":"#fbe27a",rot(X,Y))+el(X-2,Y-2,a*.4,b*.3,"rgba(255,255,255,.4)")}return s};
+ const noodles=(cx,cy,r,col,n=24,w=3.4)=>{let s="";for(let k=0;k<n;k++){const[x,y]=inC(r*.78),a=Math.atan2(-y,-x)+rr(-1.3,1.3),l=rr(18,32),dx=Math.cos(a)*l,dy=Math.sin(a)*l,d=`M${f(cx+x)} ${f(cy+y)}q${f(dx/2-dy*.3)} ${f(dy/2+dx*.3)} ${f(dx)} ${f(dy)}`;s+=`<path d="${d}" fill="none" stroke="rgba(0,0,0,.2)" stroke-width="${w+1}" stroke-linecap="round" transform="translate(1.5 2)"/><path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1" stroke-linecap="round" transform="translate(-.6 -.6)"/>`}return s};
+ const chick=(cx,cy,r,n,c1,c2)=>{let s="";for(let k=0;k<n;k++){const[x,y]=inC(r),a=rr(12,16),b=rr(8,11),X=cx+x,Y=cy+y;s+=sh(X,Y,a,b)+`<rect x="${f(X-a)}" y="${f(Y-b)}" width="${f(a*2)}" height="${f(b*2)}" rx="${f(b*.75)}" fill="${c1}" stroke="rgba(60,25,5,.6)" stroke-width=".8" ${rot(X,Y)}/>`+el(X-3,Y-3,a*.45,b*.35,c2,'opacity=".75"')}return s};
+ const cuc=(cx,cy,n,dx,dy)=>{let s="";for(let k=0;k<n;k++){const x=cx+dx*k+rr(-1,1),y=cy+dy*k+rr(-1,1);s+=sh(x,y,9,9)+el(x,y,9,9,"#9cc45e",'stroke="#3e7d2a" stroke-width="2.4"')+el(x,y,6,6,"#dff0b8");for(let j=0;j<5;j++)s+=el(x+Math.cos(j*1.26)*3.3,y+Math.sin(j*1.26)*3.3,.9,1.6,"#bcd88a")}return s};
+ const greens=(cx,cy,r,n=14,sc=1)=>{let s="";for(let k=0;k<n;k++){const[x,y]=inC(r);s+=`<g transform="translate(${f(cx+x)} ${f(cy+y)}) rotate(${f(rnd()*360)}) scale(${sc})"><path d="M0 0L${f(rr(16,26))} 0" stroke="#b6dc72" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="${f(rr(10,16))}" cy="${f(rr(-3,3))}" rx="8" ry="4.6" fill="#3b963a" stroke="#256b27" stroke-width=".6"/></g>`}return s};
+ const dots=(cx,cy,r,n,rad,fl,st="rgba(0,0,0,.25)")=>{let s="";for(let k=0;k<n;k++){const[x,y]=inC(r);s+=el(cx+x,cy+y,rad,rad,fl,`stroke="${st}" stroke-width=".6"`)}return s};
+ const ring=(cx,cy,r,n,rad,col)=>{let s="";for(let k=0;k<n;k++){const[x,y]=inC(r);s+=el(cx+x,cy+y,rad,rad,"none",`stroke="${col}" stroke-width="1.6"`)}return s};
+ const fish=(x,y,a)=>`<g transform="translate(${x} ${y}) rotate(${a})"><ellipse rx="26" ry="8" fill="rgba(0,0,0,.25)" transform="translate(2 3)"/><ellipse rx="26" ry="8" fill="#a8b6c2" stroke="#53697a"/><path d="M-24-3Q0-8 24-3L24-6Q0-11-24-6Z" fill="#46606f"/><path d="M26 0L36-8L36 8Z" fill="#8fa0ad"/><circle cx="-19" cy="-1" r="1.8" fill="#111"/></g>`;
+ const plate=(r=80)=>el(104,108,r,r,"rgba(0,0,0,.35)",`filter="url(#b${u})"`)+el(100,100,r,r,`url(#p${u})`)+el(100,100,r*.76,r*.76,"none",'stroke="#dfe3e8" stroke-width="1.4"');
+ const bowl=(r,col,inner)=>el(104,108,r,r,"rgba(0,0,0,.35)",`filter="url(#b${u})"`)+el(100,100,r,r,col)+el(100,100,r*.93,r*.93,"none",'stroke="rgba(255,255,255,.5)" stroke-width="2"')+el(100,100,r*.8,r*.8,inner)+el(100,100,r*.8,r*.8,"none",'stroke="rgba(0,0,0,.25)" stroke-width="2"');
+ const half=(x,y,a)=>{let s=`<g transform="translate(${x} ${y}) rotate(${a})"><path d="M-32-32L32-32L-32 32Z" fill="rgba(0,0,0,.22)" transform="translate(3 4)"/><path d="M-32-32L32-32L-32 32Z" fill="#f1d8a0" stroke="#b9792f" stroke-width="5" stroke-linejoin="round"/><path d="M-26-26L24-26L-26 24Z" fill="#f0cf8c"/>`;for(let k=0;k<7;k++){const t=k/6;s+=el(34-64*t+rr(-1,2),-30+64*t+rr(-1,2),rr(7,9),rr(5,7),"#f6d34a",'stroke="#e0b52c" stroke-width=".6"')}return s+"</g>"};
+ const toast=(x,y,a,top)=>`<g transform="translate(${x} ${y}) rotate(${a})"><rect x="-27" y="-27" width="54" height="54" rx="9" fill="rgba(0,0,0,.22)" transform="translate(3 4)"/><rect x="-27" y="-27" width="54" height="54" rx="9" fill="#e6ae5e" stroke="#b97a30" stroke-width="3"/><rect x="-22" y="-22" width="44" height="44" rx="6" fill="#f4cf8b"/>${top||""}</g>`;
+ const slices=()=>{let s="";for(let k=0;k<5;k++)s+=`<g transform="translate(118 114) rotate(${-50+k*22})"><rect x="-7" y="-52" width="14" height="40" rx="5" fill="rgba(0,0,0,.2)" transform="translate(2 2)"/><rect x="-7" y="-52" width="14" height="40" rx="5" fill="#efd3a4" stroke="#9a5a20" stroke-width="1.2"/><rect x="-7" y="-52" width="14" height="9" rx="4" fill="#c27a35"/></g>`;return s};
+ const SC={
+ "scrambled-egg-sandwich":()=>plate()+half(72,78,0)+half(128,122,180),
+ "banana-oat-milo":()=>{let s=bowl(76,"#2f78a8","#8b5a3a")+dots(100,100,50,40,2.6,"#d8bd8f","rgba(90,60,20,.4)");for(let k=0;k<9;k++){const r=k<7?32:0,a=k*.9,x=100+Math.cos(a)*r,y=100+Math.sin(a)*r;s+=sh(x,y,10,10)+el(x,y,10,10,"#f7e8b0",'stroke="#dcc16a" stroke-width="1.5"')+el(x,y,2.5,2.5,"#8a6a2b")}return s+'<path d="M64 98Q82 78 100 100T136 100" stroke="#e5a21b" stroke-width="3" fill="none" stroke-linecap="round" opacity=".9"/>'},
+ "egg-onion-toast":()=>plate()+toast(86,106,-8)+toast(114,92,10,egg(0,0,16,7)+'<rect x="-12" y="-12" width="24" height="24" rx="2" fill="#ffc93a" stroke="#e0a21a" transform="rotate(14)"/>'),
+ "village-style-fried-rice":()=>{let s=plate()+rice(94,96,50,90,"#f5e0ae","#cfae6d","#efd49a");for(let k=0;k<9;k++){const[x,y]=inC(40);s+=`<g transform="translate(${f(94+x)} ${f(96+y)}) rotate(${f(rnd()*360)})"><ellipse rx="6" ry="1.8" fill="#8b5a2b"/><path d="M6 0L10-2.5L10 2.5Z" fill="#8b5a2b"/></g>`}return s+greens(94,96,34,7,.6)+egg(94,92,28,5)+dots(94,96,38,6,3,"#d8261c","#8a1710")+cuc(100,146,4,10,5)},
+ "instant-curry-noodles":()=>bowl(78,"#d8453d","#e7a02a")+noodles(100,100,56,"#f3df9a",22,3.6)+noodles(100,100,50,"#cfe69a",7,2.6)+dots(100,100,48,6,4.2,"#f08a1c","#c0620d")+ring(100,100,50,10,2.4,"#5fb23a"),
+ "egg-vegetable-fried-noodles":()=>plate()+noodles(100,100,58,"#d9993b",30,4.2)+egg(100,100,36,5)+noodles(100,100,48,"#cfe69a",7,2.8)+dots(100,100,46,5,6,"#f4e4d2","#e08a6a"),
+ "soy-ginger-chicken-rice":()=>plate()+rice(78,100,36,60)+slices()+dots(120,96,30,10,2,"#f1d58a","none")+cuc(96,150,3,12,4),
+ "teriyaki-chicken-rice":()=>plate()+rice(76,98,36,60)+blob(124,102,30,24,"#4a2209")+chick(124,102,16,6,"#6d3312","#b87a40")+dots(124,102,24,14,1,"#f3e9d2","none")+cuc(96,150,3,12,4),
+ "buttermilk-chicken-rice":()=>plate()+rice(76,98,36,60)+blob(124,102,32,28,"#f3dfa0")+chick(124,102,16,5,"#d99a3d","#f3c878")+greens(124,102,18,6,.35)+dots(124,102,24,6,2.6,"#d8261c","#8a1710"),
+ "instant-tom-yum-noodles":()=>bowl(78,"#f3f0ea","#d6501d")+dots(100,100,50,18,5,"rgba(243,150,40,.7)","none")+noodles(100,100,56,"#f1d98e",20,3.4)+noodles(80,100,24,"#fbf4dc",18,1.6)+noodles(100,100,50,"#cfe69a",5,2.6)+dots(100,100,50,16,1.2,"#8a1710","none"),
+ "spicy-water-spinach":()=>plate()+greens(100,100,50,26,1.05)+dots(100,100,48,9,3,"#d8261c","#8a1710")+dots(100,100,50,12,2,"#f7ecc4"),
+ "sardine-rice":()=>plate()+rice(76,98,36,60)+blob(126,102,30,38,"#c4381a")+fish(122,80,-8)+fish(126,102,6)+fish(122,124,-4)+ring(126,102,28,8,3,"#f3e6c8")+dots(126,102,28,4,2.4,"#d8261c","#8a1710"),
+ "spicy-tomato-chicken":()=>plate()+blob(100,98,52,42,"#bd341a")+chick(100,98,24,3,"#a8441a","#d9803f")+ring(100,98,40,10,3,"#f3e6c8")+cuc(92,150,3,12,4),
+ "milo-biscuit-dessert-cup":()=>plate(82)+el(100,100,50,50,"rgba(255,255,255,.55)",'stroke="#c9d3da" stroke-width="3"')+el(100,100,42,42,"#6a3a1f")+dots(100,100,36,26,3,"#d8b07a","#a9824a")+dots(100,100,38,40,1,"#3d1f0f","none")+el(88,86,16,8,"rgba(255,255,255,.18)")+'<g transform="translate(160 150) rotate(-35)"><ellipse rx="9" ry="6" fill="#d7dde2" stroke="#9aa5ad"/><rect x="8" y="-2" width="34" height="4" rx="2" fill="#c3cbd1"/></g>',
+ "chocolate-pancakes":()=>plate()+blob(100,122,52,36,"#c98a3c")+blob(100,112,52,36,"#c28134")+blob(100,102,52,36,"#b9702c")+blob(100,98,38,26,"#3c1c0e")+'<path d="M58 90Q80 78 100 92T142 88" stroke="#2a1208" stroke-width="3" fill="none" stroke-linecap="round"/>',
+ "banana-cake":()=>{let s=plate()+'<path d="M52 90L132 72L148 106L68 126Z" fill="rgba(0,0,0,.2)" transform="translate(3 4)"/><path d="M68 122L148 102L148 120L68 142Z" fill="#f2cc7c" stroke="#c99440" stroke-width="1.5"/><path d="M52 84L132 66L148 100L68 120Z" fill="#d9993a" stroke="#a9681f" stroke-width="2"/>';for(let k=0;k<8;k++)s+=el(rr(76,140),rr(110,134),rr(1.5,3),rr(1,2),"#e3b45f");for(let k=0;k<3;k++)s+=sh(84+k*20,100-k*5,9,7)+el(84+k*20,100-k*5,9,7,"#f7e8b0",'stroke="#dcc16a" stroke-width="1.5"');return s},
+ "bread-pudding":()=>{let s=plate()+'<rect x="62" y="62" width="76" height="76" rx="10" fill="rgba(0,0,0,.22)" transform="translate(3 4)"/><rect x="62" y="62" width="76" height="76" rx="10" fill="#e8b45c" stroke="#b57a2e" stroke-width="3"/>';for(let k=0;k<20;k++){const[x,y]=inC(30);s+=`<rect x="${f(100+x-6)}" y="${f(100+y-6)}" width="12" height="12" rx="3" fill="#f2d08f" stroke="#c58d3c" stroke-width=".8" ${rot(100+x,100+y)}/>`}return s+dots(100,100,30,8,3,"#4b2630","none")+el(88,84,20,7,"rgba(255,255,255,.22)")}
+ };
+ return `<svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${id.replace(/-/g," ")}"><defs><linearGradient id="w${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b98348"/><stop offset="1" stop-color="#8c5a2b"/></linearGradient><filter id="g${u}" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".01 .45" numOctaves="3" seed="${u%50}"/><feColorMatrix values="0 0 0 0 .22 0 0 0 0 .11 0 0 0 0 .04 0 0 0 1.4 -.35"/></filter><filter id="b${u}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter><radialGradient id="p${u}" cx=".4" cy=".35" r=".8"><stop offset=".6" stop-color="#fff"/><stop offset="1" stop-color="#cdd4db"/></radialGradient><radialGradient id="v${u}" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></radialGradient></defs><rect width="200" height="200" fill="url(#w${u})"/><rect width="200" height="200" filter="url(#g${u})" opacity=".55"/>${SC[id]?SC[id]():""}<rect width="200" height="200" fill="url(#v${u})"/></svg>`;
+}
+
+/* ---------- Rendering ---------- */
+const ph=(r,big)=>`<span class="ph${big?" big":""}" style="--h:${r.h}">${dish(r.id)}<img src="images/${r.id}.jpg" alt="${r.n}" onerror="this.remove()"></span>`;
+const card=r=>`<button class="rc" data-id="${r.id}">${ph(r)}<span class="rb"><b>${r.n}</b><span>${r.et}</span><span class="pr">RM ${r.cost.toFixed(2)} ${t("ps")}</span></span></button>`;
+function home(){
+  $("#hi").textContent=t("hi").replace("{n}",S.name?", "+S.name:"");
+  $("#tabs").innerHTML=CATS.map(c=>`<button role="tab" aria-selected="${cat==c}" data-c="${c}">${t(c)}</button>`).join("");
+  $("#eqlist").innerHTML=EQS.map(([k,l])=>`<label><input type="checkbox" value="${k}" ${eqs.has(k)?"checked":""}>${l}</label>`).join("");
+  $("#dd").firstElementChild.textContent=t("eq")+(eqs.size?` (${eqs.size})`:"");
+  $("#tags").innerHTML=[...eqs].map(k=>`<button data-t="eq:${k}" aria-label="Remove ${k}">${k} ×</button>`).join("")+(bud!=null?`<button data-t="bud" aria-label="Remove budget">≤ RM ${bud} ×</button>`:"");
+  const any=cat!="all"||eqs.size||bud!=null||q;$("#clr").hidden=!any;
+  const base=R.filter(r=>(cat=="all"||r.c==cat)&&(!q||r.n.toLowerCase().includes(q)));
+  const byEq=base.filter(r=>!eqs.size||r.eq.every(e=>eqs.has(e)));
+  const L=byEq.filter(r=>bud==null||r.cost<=bud);
+  let h=L.map(card).join("");
+  if(!L.length){h=`<p class="none">${t("none")}</p>`;if(byEq.length)h+=`<p>${t("fb")}</p>`+byEq.map(card).join("")}
+  $("#list").innerHTML=h;
+}
+function renderDetail(){
+  const r=cur;
+  $("#dbody").innerHTML=`${ph(r,1)}<h2>${r.n}</h2><p><b>${t("eqn")}:</b> ${r.et}<br><b>${t("cost")}:</b> RM ${r.cost.toFixed(2)} ${t("ps")}</p><h3>${t("ing")}</h3><table>${r.I.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join("")}</table><p class="mut">${t("note")}</p>`;
+}
+function applyLang(){
+  document.documentElement.lang=S.lang;
+  $$("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));
+  $$("[data-p]").forEach(e=>e.placeholder=t(e.dataset.p));
+  $("#bud").innerHTML=`<option value="">${t("bud")}: ${t("any")}</option>`+[3,5,8,10].map(v=>`<option value="${v}" ${bud===v?"selected":""}>${t("bud")}: ≤ RM ${v}</option>`).join("");
+  $$(".lg").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l==S.lang));
+  $("#nm").value=S.name;ui();updateMic();home();renderDetail();
+  $("#sn").textContent=scr=="cook"?`${t("step")} ${i+1} ${t("of")} ${steps.length}`:"";
+}
+function applyTheme(){
+  document.documentElement.dataset.theme=S.theme;
+  document.documentElement.style.setProperty("--fs",S.fs+"px");
+  $$(".th").forEach(b=>b.setAttribute("aria-pressed",b.dataset.th==S.theme));
+  $("meta[name=theme-color]").content={light:"#FF6B3D",dark:"#14101F",hc:"#000000"}[S.theme];
+}
+const save=()=>{LS("name",S.name);LS("lang",S.lang);LS("theme",S.theme);LS("fs",S.fs)};
+function go(id){
+  if(id=="prev")id=prev;
+  if(id=="set")prev=scr;
+  speechSynthesis.cancel();
+  if(scr=="cook"&&id!="cook"&&id!="set"){stopT();try{lock&&lock.release()}catch(_){}}
+  scr=id;$$(".sc").forEach(s=>s.hidden=s.id!="sc-"+id);scrollTo(0,0);
+  if(id=="home")home();if(id=="detail")renderDetail();
+  sync();
+}
+
+/* ---------- Cooking mode ---------- */
+function startCook(){
+  steps=cur.st;i=0;go("cook");show();
+  try{navigator.wakeLock.request("screen").then(l=>lock=l)}catch(_){}
+}
+const stepText=()=>`${t("step")} ${i+1}. ${steps[i]}`;
+function show(){
+  const n=steps.length;
+  $("#sn").textContent=`${t("step")} ${i+1} ${t("of")} ${n}`;
+  $("#stp").textContent=steps[i];$("#pg i").style.width=(i+1)/n*100+"%";
+  paused=false;ui();speak(stepText());
+}
+const ui=()=>{$("#bp").textContent=paused?"▶ "+t("play"):"⏸ "+t("pause")};
+function speak(x){
+  speechSynthesis.cancel();if(muted)return;
+  const u=new SpeechSynthesisUtterance(x);u.rate=rate;u.volume=vol;u.lang=S.lang=="ms"?"ms-MY":"en-US";speechSynthesis.speak(u);
+}
+function next(){
+  if(i>=steps.length-1){$("#dnb").innerHTML=ph(cur,1);go("done");speak(t("done"));return}
+  i++;show();
+}
+const back=()=>{i=Math.max(0,i-1);show()};
+const pause=()=>{speechSynthesis.cancel();paused=true;ui()};
+const play=()=>{paused=false;ui();speak(stepText())};
+const ingText=()=>t("ing")+": "+cur.I.map(([a,b])=>b+" "+a).join(", ");
+
+/* ---------- Timer ---------- */
+const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+const words=s=>{const m=Math.floor(s/60),x=s%60;return[m&&m+(m>1?" minutes":" minute"),x&&x+" seconds"].filter(Boolean).join(" ")};
+const left=()=>tmr?Math.max(0,Math.ceil((tEnd-Date.now())/1000)):0;
+function timer(sec){clearInterval(tmr);tEnd=Date.now()+sec*1000;tmr=setInterval(tick,500);tick();speak("Timer set for "+words(sec))}
+function tick(){
+  if(tEnd<=Date.now()){stopT();$("#tm").textContent="⏰";beep();speak("Timer finished!");return}
+  $("#tm").textContent="⏱ "+fmt(left());
+}
+function stopT(){clearInterval(tmr);tmr=0;$("#tm").textContent=""}
+function beep(){try{const a=new AudioContext();[0,.5,1].forEach(d=>{const o=a.createOscillator();o.connect(a.destination);o.frequency.value=880;o.start(a.currentTime+d);o.stop(a.currentTime+d+.3)})}catch(_){}}
+
+/* ---------- Voice commands (first match wins) ---------- */
+const CMDS=[],c=(g,say,re,f)=>CMDS.push({g,say,re:new RegExp(re),f});
+const size=d=>{S.fs=Math.max(24,Math.min(64,S.fs+d));save();applyTheme()};
+c("Timer","set timer 5 minutes · timer 30 seconds · 10 minutes","timer.*\\d|\\d+ (minutes?|mins?|seconds?|secs?)",(m,x)=>{const y=x.match(/(\d+) ?(sec|min)?/);timer(+y[1]*(y[2]=="sec"?1:60))});
+c("Timer","stop timer · cancel timer","(stop|cancel|clear|reset) (the )?timer",()=>{stopT();speak("Timer cancelled")});
+c("Timer","time left · how long left","(time|how long|how much).*(left|remaining)",()=>speak(tmr?words(left())+" left":"No timer is running"));
+c("Information","cost · price · total","cost|price|total",()=>speak("This meal costs about RM "+cur.cost.toFixed(2)+" per serving"));
+c("Information","ingredients · what do I need · bahan","ingredient|what do i need|bahan",()=>speak(ingText()));
+c("Information","help · commands · what can I say · bantuan","\\bhelp\\b|commands|what can i say|bantuan",()=>{speak("You can say next, back, repeat, pause, play, ingredients, set timer, or home.");$("#help").showModal()});
+c("Navigation","step 3 · go to step 3 · langkah 3","(?:step|langkah) (\\d+)",m=>{const n=+m[1];if(n>=1&&n<=steps.length){i=n-1;show()}else speak("There is no step "+n)});
+c("Navigation","last step · final step","last step|final step|langkah akhir",()=>{i=steps.length-1;show()});
+c("Navigation","start over · restart · first step · mula semula","start over|restart|first step|begin again|mula semula",()=>{i=0;show()});
+c("Navigation","repeat · again · say again · one more time · ulang","repeat|again|(1|one) more time|ulang",play);
+c("Voice","unmute · speak · talk","unmute|\\bspeak\\b|\\btalk\\b",()=>{muted=false;speak("Voice is on")});
+c("Voice","mute · silent · be quiet","\\bmute\\b|silent|be quiet",()=>{speechSynthesis.cancel();muted=true});
+c("Voice","slower · slow down","slower|slow down",()=>{rate=Math.max(.5,rate-.2);speak("Slower")});
+c("Voice","faster · speed up","faster|speed up",()=>{rate=Math.min(2,rate+.2);speak("Faster")});
+c("Voice","louder · volume up","louder|volume up|turn it up",()=>{vol=Math.min(1,vol+.25);speak("Louder")});
+c("Voice","quieter · softer · volume down","quieter|softer|volume down|turn it down",()=>{vol=Math.max(.25,vol-.25);speak("Quieter")});
+c("Display","bigger · larger · zoom in","bigger|larger|zoom in",()=>size(6));
+c("Display","smaller · zoom out","smaller|zoom out",()=>size(-6));
+c("Navigation","home · exit · quit · menu · close · keluar","\\b(exit|quit|home|menu|close|keluar)\\b",()=>{if($("#help").open)$("#help").close();else go("home")});
+c("Navigation","back · rewind · previous · go back · undo · kembali","\\b(back|rewind|previous|undo|kembali|sebelum)\\b",back);
+c("Navigation","next · skip · forward · go on · done · seterusnya · lepas","\\b(next|skip|forward|go on|done|finished|seterusnya|lepas)\\b",next);
+c("Playback","pause · stop · hold on · wait · diam · berhenti","\\b(pause|stop|hold on|wait|diam|berhenti|tunggu)\\b",pause);
+c("Playback","play · resume · continue · read · start · mula · sambung","\\b(play|resume|continue|read|start|mula|sambung)\\b",play);
+const DET=[{re:/start|cook|mula/,f:startCook},{re:/ingredient|bahan/,f:()=>speak(ingText())},{re:/back|home|exit|keluar|kembali/,f:()=>go("home")}];
+const DON=[{re:/again|ulang|restart/,f:startCook},{re:/explore|home|recipes|menu|exit|keluar/,f:()=>go("home")}];
+const W="zero one two three four five six seven eight nine ten".split(" ");
+const norm=x=>x.toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(/\b(zero|one|two|three|four|five|six|seven|eight|nine|ten)\b/g,w=>W.indexOf(w)).replace(/\s+/g," ").trim();
+const flash=m=>$$(".hd").forEach(e=>e.textContent=m);
+function handle(raw){
+  const x=norm(raw),L=scr=="cook"?CMDS:scr=="detail"?DET:scr=="done"?DON:[];
+  const k=L.find(y=>y.re.test(x));
+  if(!k){flash(`${t("heard")}: "${raw.trim()}". ${t("err")}`);return}
+  flash(`${t("heard")}: "${raw.trim()}"`);k.f(x.match(k.re),x);
+}
+
+/* ---------- Speech recognition: acts on short commands before the sentence is finished ---------- */
+const EARLY=/^(next|back|repeat|pause|play|skip)$/,seen=new Set();
+function listen(on){
+  want=on;
+  if(!SR)return;
+  if(!on){if(rec)rec.stop();return}
+  if(!rec){
+    rec=new SR();rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=1;
+    rec.onstart=()=>seen.clear();
+    rec.onresult=e=>{for(let k=e.resultIndex;k<e.results.length;k++){
+      const r=e.results[k],x=r[0].transcript;
+      if(seen.has(k))continue;
+      if(r.isFinal||EARLY.test(norm(x))){seen.add(k);handle(x)}}};
+    rec.onend=()=>{if(want)try{rec.start()}catch(_){}};
+    rec.onerror=e=>{if(e.error=="not-allowed"||e.error=="service-not-allowed"){want=false;micPref=false;updateMic();flash("Microphone blocked. Allow mic access, or use the buttons.")}};
+  }
+  rec.lang=S.lang=="ms"?"ms-MY":"en-US";try{rec.start()}catch(_){}
+}
+const sync=()=>listen(micPref&&["detail","cook","done"].includes(scr));
+function updateMic(){$$(".mc").forEach(b=>{b.textContent=`🎤 ${t("mic")} ${micPref?t("on"):t("off")}`;b.setAttribute("aria-pressed",micPref)})}
+
+/* ---------- Events ---------- */
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.classList.contains("rc")){cur=R.find(r=>r.id==b.dataset.id);go("detail")}
+  else if(b.dataset.c){cat=b.dataset.c;home()}
+  else if(b.dataset.t){b.dataset.t=="bud"?(bud=null,$("#bud").value=""):eqs.delete(b.dataset.t.slice(3));home()}
+  else if(b.classList.contains("bk"))go(b.dataset.to);
+  else if(b.classList.contains("hm"))go("home");
+  else if(b.classList.contains("mc")){micPref=!micPref;updateMic();sync()}
+  else if(b.classList.contains("th")){S.theme=b.dataset.th;save();applyTheme()}
+  else if(b.classList.contains("lg")){S.lang=b.dataset.l;save();applyLang();if(want)rec&&rec.stop()}
+});
+$("#eqlist").onchange=e=>{e.target.checked?eqs.add(e.target.value):eqs.delete(e.target.value);home()};
+$("#bud").onchange=e=>{bud=e.target.value?+e.target.value:null;home()};
+$("#q").oninput=e=>{q=e.target.value.trim().toLowerCase();home()};
+$("#clr").onclick=()=>{cat="all";eqs.clear();bud=null;q="";$("#q").value="";$("#bud").value="";home()};
+$("#gset").onclick=()=>go("set");
+$("#go").onclick=startCook;$("#ex").onclick=()=>go("home");$("#ag").onclick=startCook;
+$("#bn").onclick=next;$("#bb").onclick=back;$("#bp").onclick=()=>paused?play():pause();$("#br").onclick=play;
+$("#bh").onclick=()=>$("#help").showModal();$("#hx").onclick=()=>$("#help").close();
+$("#nm").oninput=e=>{S.name=e.target.value.trim();save();home()};
+$("#fm").onclick=()=>size(-4);$("#fp").onclick=()=>size(4);
+
+const g={};CMDS.forEach(x=>(g[x.g]=g[x.g]||[]).push(x.say));
+$("#hbody").innerHTML=Object.entries(g).map(([k,v])=>`<h3>${k}</h3><ul>${v.map(x=>`<li>${x}</li>`).join("")}</ul>`).join("")+`<h3>Recipe page</h3><ul><li>start cooking · ingredients · back · home</li></ul><h3>Finished screen</h3><ul><li>cook again · explore recipes · home</li></ul>`;
+if(!SR)flash("Voice commands need Chrome, Edge or Safari. Use the buttons instead.");
+
+// Username-only sign-in. This is a local demo login, not account authentication.
+const savedUsername=LS("username");
+function showLogin(){
+  speechSynthesis.cancel();
+  $$(".sc").forEach(section=>section.hidden=section.id!=="sc-login");
+  scr="login";
+  $("#login-username").value=savedUsername||"";
+  scrollTo(0,0);
+}
+$("#login-form").addEventListener("submit",e=>{
+  e.preventDefault();
+  const username=$("#login-username").value.trim();
+  if(!username){$("#login-error").textContent="Please enter a username.";return;}
+  LS("username",username);
+  S.name=username;
+  save();
+  $("#login-error").textContent="";
+  go("home");
+});
+if(savedUsername){S.name=savedUsername;go("home");}
+else showLogin();
+applyTheme();applyLang();
+</script>
+</body>
+</html>
